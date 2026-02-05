@@ -95,18 +95,29 @@ def main() -> None:
         output_path=str(Path(args.output_dir) / "best_submission.csv.gz"),
     )
 
-    top = fetch_leaderboard_top(args.leaderboard_url)
-    gap = int(top.score - int(best.score))
+    top = None
+    gap = None
+    pct = None
+    try:
+        top = fetch_leaderboard_top(args.leaderboard_url)
+        gap = int(top.score - int(best.score))
+        pct = round((100.0 * best.score) / max(1, top.score), 2)
+    except Exception:
+        pass
 
     summary = {
-        "leaderboard_top": {
-            "name": top.name,
-            "submitted_date": top.submitted_date,
-            "score": top.score,
-        },
+        "leaderboard_top": (
+            {
+                "name": top.name,
+                "submitted_date": top.submitted_date,
+                "score": top.score,
+            }
+            if top is not None
+            else None
+        ),
         "best_score": int(best.score),
         "gap_to_top": gap,
-        "percent_of_top": round((100.0 * best.score) / max(1, top.score), 2),
+        "percent_of_top": pct,
         "submission_path": str(submission_path),
         "campaign_report_path": results["campaign_report_path"],
         "program_archive_path": results["program_archive_path"],
@@ -119,9 +130,12 @@ def main() -> None:
 
     print("Summary:", summary_path)
     print("Submission:", submission_path)
-    print("Leaderboard top:", top.score, "(", top.name, ")")
+    if top is not None:
+        print("Leaderboard top:", top.score, "(", top.name, ")")
+        print("Gap to top:", gap)
+    else:
+        print("Leaderboard top: unavailable (offline or parse failure)")
     print("Best score:", best.score)
-    print("Gap to top:", gap)
 
 
 if __name__ == "__main__":
