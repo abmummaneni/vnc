@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+VNC Matching Challenge
+</title>
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <link rel="stylesheet" href="/styles/base.css">
+
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"></noscript>
+
+    <link rel="preload" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <noscript><link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous"></noscript>
+
+    
+</head>
+<body>
+
+<div id="contentBody">
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light justify-content-between">
+    <a id='nav_home' class="navbar-brand mb-0 h1" href="/">
+        <img width="30.6px" height="17.7px" src="/asset/codex-icon-color.png">
+        &nbsp;Codex</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+            
+
+            
+              <li class="nav-item text-nowrap">
+                <a onclick="loading(event);" class="nav-link" id="nav_search" href="/app/search">Search</a>
+              </li>
+            
+              <li class="nav-item text-nowrap">
+                <a onclick="loading(event);" class="nav-link" id="nav_stats" href="/app/stats">Stats</a>
+              </li>
+            
+              <li class="nav-item text-nowrap">
+                <a onclick="loading(event);" class="nav-link" id="nav_cell_details" href="/app/cell_details">Cell Info</a>
+              </li>
+            
+              <li class="nav-item text-nowrap">
+                <a onclick="loading(event);" class="nav-link" id="nav_view_3d" href="/app/view_3d">3D</a>
+              </li>
+            
+
+            <!-- Explore -->
+            <li class="nav-item dropdown">
+                <a class="nav-link" href="#" id="nav_explore_active" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  Explore
+                </a>
+                <div class="dropdown-menu" aria-labelledby="nav_explore_active">
+                  <a class="dropdown-item" id="nav_neuropils" href="/app/neuropils">Neuropils / Brain Regions</a>
+                  <a class="dropdown-item" id="nav_body_parts" href="/app/body_parts">Body Parts</a>
+                  <a class="dropdown-item" id="nav_annotations" href="/app/annotations">Annotations</a>
+                  <a class="dropdown-item" id="nav_cell_type_counts" href="/app/cell_type_counts">Cell Types</a>
+                  <a class="dropdown-item" id="nav_optic_lobe_catalog" href="/app/optic_lobe_catalog">Visual Cell Types Catalog</a>
+                  <a class="dropdown-item" id="nav_visual_columns_map" href="/app/visual_columns_map">Visual Columns Map</a>
+                  <a class="dropdown-item" id="nav_taxonomy" href="/app/taxonomy">Taxonomy</a>
+                </div>
+            </li>
+
+            <!-- Connectivity -->
+            <li class="nav-item dropdown">
+                <a class="nav-link" href="#" id="nav_connectivity_active" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  Connectivity
+                </a>
+                <div class="dropdown-menu" aria-labelledby="nav_connectivity_active">
+                  <a class="dropdown-item" id="nav_connectivity" href="/app/connectivity">Network</a>
+                  <a class="dropdown-item" id="nav_path_length" href="/app/path_length">Pathways</a>
+                  <a class="dropdown-item" id="nav_motifs" href="/app/motifs/">Motifs</a>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                &nbsp; &nbsp;
+            </li>
+
+
+            <!-- challenges -->
+            <li class="nav-item dropdown">
+                <a class="nav-link" href="#" id="nav_trophy_active" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <i class="fa-solid fa-trophy"></i>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="nav_trophy_active">
+                  <a class="dropdown-item" id="nav_max_clique_challenge" href="/app/max_clique_challenge">Max Clique Challenge</a>
+                  <a class="dropdown-item" id="nav_vnc_matching_challenge" href="/app/vnc_matching_challenge">VNC Matching Challenge</a>
+                  <a class="dropdown-item" id="nav_mfas_challenge" href="/app/mfas_challenge">Minimum Feedback Challenge</a>
+                  <a class="dropdown-item" id="nav_visual_columns_challenge" href="/app/visual_columns_challenge">Visual Columns Challenge</a>
+                  <a class="dropdown-item" id="nav_leaderboard" href="/app/leaderboard">Labeling Leaderboard</a>
+                </div>
+            </li>
+
+            <!-- Academy -->
+            <li class="nav-item dropdown">
+                <a class="nav-link" href="#" id="nav_academy_active" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <i class="fa-solid fa-person-chalkboard"></i>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="nav_academy_active">
+                    <a class="dropdown-item" id="nav_academy_home" href="/academy_home">FlyWire Academy</a>
+                    <a class="dropdown-item" id="nav_academy_for_hs_1" href="/academy_for_hs_1">High School Lesson 1</a>
+                    <a class="dropdown-item" id="nav_academy_for_hs_2" href="/academy_for_hs_2">High School Lesson 2</a>
+                    <a class="dropdown-item" id="nav_academy_for_hs_3" href="/academy_for_hs_3">High School Lesson 3</a>
+                    <a class="dropdown-item" id="nav_academy_for_college_1" href="/academy_for_college_1">College Lesson 1</a>
+                    <a class="dropdown-item" id="nav_academy_for_college_2" href="/academy_for_college_2">College Lesson 2</a>
+                    <a class="dropdown-item" id="nav_academy_for_college_3" href="/academy_for_college_3">College Lesson 3</a>
+                    <a class="dropdown-item" id="nav_academy_type_quest" href="/academy_type_quest">Neuron Type Quest</a>
+                </div>
+            </li>
+
+            <!-- Tools -->
+            <li class="nav-item dropdown">
+                <a class="nav-link" href="#" id="nav_tools_active" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <i class="fa-solid fa-screwdriver-wrench"></i>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="nav_tools_active">
+                  <a class="dropdown-item" id="nav_map_root_ids" href="/api/map_root_ids">Map Root IDs</a>
+                  <a class="dropdown-item" id="nav_visual_field_map" href="/app/visual_field_map">Visual Field Map</a>
+                </div>
+            </li>
+
+            
+            <li class="nav-item">
+                &nbsp; &nbsp;
+            </li>
+
+            <!-- Download data -->
+            <li class="nav-item text-nowrap">
+                <a onclick="loading(event);" class="nav-link" id="nav_download" href="/api/download"><i class="fa-solid fa-download"></i></a>
+            </li>
+
+            <!-- Account -->
+            <li class="nav-item text-nowrap">
+                <a onclick="loading(event);" class="nav-link" id="nav_account" href="/account"><i class="fa-solid fa-user"></i></a>
+            </li>
+
+            <!-- About -->
+            <li class="nav-item dropdown">
+                <a class="nav-link" href="#" id="nav_about_active" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <i class="fa-regular fa-circle-question"></i>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="nav_about_active">
+                  <a class="dropdown-item" id="nav_about_codex" href="/about_codex">About Codex</a>
+                  <a class="dropdown-item" id="nav_about_flywire" href="/about_flywire">About FlyWire</a>
+                  <a class="dropdown-item" id="nav_faq" href="/faq">FAQ</a>
+                  <a class="dropdown-item" id="nav_sample_queries" href="/sample_queries">Sample Queries</a>
+                  <a class="dropdown-item" id="nav_ai" href="/research/ai">Exodiac</a>
+                </div>
+            </li>
+
+
+
+            <script>
+              function highlight_elem_id(elem_id) {
+                document.getElementById(elem_id).style.color = 'purple';
+                document.getElementById(elem_id).style.fontWeight = 'bold';
+              }
+              function configure_nav_bar(cur_url) {
+                for (const tab of [['search', 'Search', 'app'], ['stats', 'Stats', 'app'], ['cell_details', 'Cell Info', 'app'], ['view_3d', '3D', 'app']]){
+                    if (cur_url.includes("/" + tab[0])) {
+                      highlight_elem_id('nav_' + tab[0]);
+                      return;
+                    }
+                }
+
+                let explore_tabs = ['annotations', 'neuropils', 'body_parts', 'optic_lobe_catalog', 'visual_columns_map', 'taxonomy', 'cell_type_counts'];
+                for (const tab of explore_tabs){
+                    if (cur_url.includes("/" + tab)) {
+                      document.getElementById('nav_explore_active').innerHTML += ' ➤ ' + document.getElementById('nav_' + tab).text;
+                      highlight_elem_id('nav_explore_active');
+                      highlight_elem_id('nav_' + tab);
+                      return;
+                    }
+                }
+
+                let connectivity_tabs = ['connectivity', 'path_length', 'motifs'];
+                for (const tab of connectivity_tabs){
+                    if (cur_url.includes("/" + tab)) {
+                      document.getElementById('nav_connectivity_active').innerHTML += ' ➤ ' + document.getElementById('nav_' + tab).text;
+                      highlight_elem_id('nav_connectivity_active');
+                      highlight_elem_id('nav_' + tab);
+                      return;
+                    }
+                }
+
+                let tools_tabs = ['map_root_ids', 'visual_field_map'];
+                for (const tab of tools_tabs){
+                    if (cur_url.includes("/" + tab)) {
+                      document.getElementById('nav_tools_active').innerHTML += ' ➤ ' + document.getElementById('nav_' + tab).text;
+                      highlight_elem_id('nav_tools_active');
+                      highlight_elem_id('nav_' + tab);
+                      return;
+                    }
+                }
+
+                if (cur_url.includes("/api/download")) {
+                      highlight_elem_id('nav_download');
+                      return;
+                }
+
+                let trophy_tabs = ['max_clique_challenge', 'vnc_matching_challenge', 'mfas_challenge', 'visual_columns_challenge', 'leaderboard'];
+                for (const tab of trophy_tabs){
+                    if (cur_url.includes("/" + tab)) {
+                      document.getElementById('nav_trophy_active').innerHTML += ' ➤ ' + document.getElementById('nav_' + tab).text;
+                      highlight_elem_id('nav_trophy_active');
+                      highlight_elem_id('nav_' + tab);
+                      return;
+                    }
+                }
+
+                let academy_tabs = [
+                        'academy_home', 'academy_for_hs_1', 'academy_for_hs_2', 'academy_for_hs_3',
+                        'academy_for_college_1', 'academy_for_college_2', 'academy_for_college_3', 'academy_type_quest',
+                    ];
+                for (const tab of academy_tabs){
+                    if (cur_url.includes("/" + tab)) {
+                      document.getElementById('nav_academy_active').innerHTML += ' ➤ ' + document.getElementById('nav_' + tab).text;
+                      highlight_elem_id('nav_academy_active');
+                      highlight_elem_id('nav_' + tab);
+                      return;
+                    }
+                }
+
+                if (cur_url.includes("/account")) {
+                      highlight_elem_id('nav_account');
+                      return;
+                }
+
+                let about_tabs = ['faq', 'sample_queries', 'about_codex', 'about_flywire', 'ai'];
+                for (const tab of about_tabs){
+                    if (cur_url.includes("/" + tab)) {
+                      document.getElementById('nav_about_active').innerHTML += ' ➤ ' + document.getElementById('nav_' + tab).text;
+                      highlight_elem_id('nav_about_active');
+                      highlight_elem_id('nav_' + tab);
+                      return;
+                    }
+                }
+
+                
+
+                highlight_elem_id('nav_home');
+              }
+              document.addEventListener('DOMContentLoaded', function () {
+                  configure_nav_bar(window.location.href);
+              });
+            </script>
+
+        </ul>
+        
+
+
+        <div id="feedback_widget" hidden>
+            <script>
+              function send_feedback_txt() {
+                txtbox = document.getElementById("feedback_txt");
+                var feedback_txt = txtbox.value;
+                if (feedback_txt) {
+                    let data = {note: feedback_txt};
+                    console.log("Submitting feedback:", data);
+                    fetch("/feedback_note", {
+                      method: "POST",
+                      headers: {'Content-Type': 'application/json'},
+                      body: JSON.stringify(data)
+                    }).then(res => {
+                      console.log("Feedback request complete, response:", res);
+                      if (res.status == 200) {
+                        txtbox.value = "";
+                        txtbox.placeholder = "sent to Codex team";
+                      }
+                    });
+                } else {
+                  document.getElementById('feedback_widget').hidden = true;
+                  document.getElementById('feedback_button').hidden = false;
+                }
+              }
+            </script>
+            <div class="input-group" >
+            <input type="text" class="form-control form-control-sm" id="feedback_txt"
+                   name="feedback_txt" placeholder="question / feedback"
+                   title="Your message will be sent to the Codex team">
+            <div class="input-group-append" >
+              <div class="input-group-text" style="background-color: #1aa260;" onclick="send_feedback_txt();">
+                  <i style="color: white;" class="fa-regular fa-paper-plane"></i>
+              </div>
+            </div>
+            </div>
+        </div>
+
+        <a id="feedback_button" class="btn-sm btn-outline-success" style="color:green; margin: 1px;" onclick="this.hidden = true; document.getElementById('feedback_widget').hidden = false;"><i class="fa-regular fa-message"></i></a>
+        <a class="btn-sm btn-outline-success" target="_blank" href="https://flywire-forum.slack.com/archives/C0497UGUUMS" style="color:purple; margin: 1px;"><i class="fa-brands fa-slack"></i></a>
+        <a class="btn-sm btn-outline-success" target="_blank" href="https://github.com/murthylab/codex" style="color:black; margin: 1px;"><i class="fa-brands fa-github"></i></a>
+        <a href="https://princeton.edu" target="_blank" style="margin-left: 5px; margin-top: -5px;"><img height="20px;" src="/asset/princeton-logo.png"></a>
+
+    </div>
+</nav>
+
+
+<h6 style="background: grey; color: white; text-align: center; font-size: 14px; padding: 5px;">
+    This challenge is over, but if you can beat the top score submit your solution to be featured on the leaderboard.
+</h6>
+
+<div style="margin: 12px;">
+    <img src="/asset/vnc_matching_1.png" style="height: 50px;">
+    <span style=" padding: 20px; color: purple; font-size: 26px;">VNC Matching Challenge</span>
+    <img src="/asset/vnc_matching_2.png" style="height: 50px;">
+</div>
+
+<div class="card bg-light mb-3" style="margin: 10px;">
+
+    <div class="card-header" style="color: purple; font-size: 18px;">
+        Challenge Description
+    </div>
+    <div class="card-body" >
+        <p>Our goal in this challenge is to determine whether connectivity information alone is sufficient to align
+            connectomes from two distinct datasets. Specifically, we examine the ventral nerve cords (VNCs) of male and
+            female Drosophila, each comprising approximately 19,000 neurons. Successfully aligning these connectomes
+            can reveal important insights into the similarities and differences
+            between, for example, the male and female motor circuits.</p>
+        <p>
+            We frame the alignment task as an approximate graph matching problem between two graphs that
+            represent the respective connectomes.</p>
+
+        <h6>Input and objective</h6>
+        <p>You are given two <em>weighted directed graphs</em> G<sub>M</sub> = (V<sub>M</sub>, E<sub>M</sub>) and G<sub>F</sub> = (V<sub>F</sub>, E<sub>F</sub>), where:</p>
+        <ul>
+            <li>nodes V<sub></sub> represent individual neurons</li>
+            <li>edges E<sub></sub> represent synaptic connections, with <em>edge weights</em> indicating the <em>number of synapses</em> between connected neurons</li>
+        </ul>
+
+        <p>V<sub>M</sub> and V<sub>F</sub> are of same size, and your task is to produce a <em>1:1 mapping</em> f:V<sub>M</sub> &rarr; V<sub>F</sub>
+            with the objective of aligning the connectivity between the two graph as closely as possible.</p>
+
+        <p>Specifically, the <em>mapping alignment score</em> is defined as <span style="font-size: 20px;">&#931 </span>min(<small>E<sub>M</sub>(x, y), E<sub>F</sub>(f(x), f(y))</small>),
+            where summation is over all pairs of nodes x, y in V<sub>M</sub>
+            (if an edge is not specified in the graph’s edge list, assume the edge weight is 0).
+            <br><em>Your goal is to find a mapping <em>f</em> that maximizes the alignment score.</em>
+        </p>
+
+        <h6>Prerequisites</h6>
+        <p>
+            This is a data analysis / optimization challenge, and it is open to everyone. Participants do not have to know anything
+            about the Drosophila brain or connectomics. Data processing and some algorithmic skills should suffice to compete.
+        </p>
+        <h6>Data</h6>
+        <ul>
+            <li>Male VNC Connectome - weighted directed graph (download <a href="/app/vnc_matching_challenge?download=male_connectome_graph" download="male_connectome_graph.csv.gz">here</a>)</li>
+            <li>Female VNC Connectome - weighted directed graph (download <a href="/app/vnc_matching_challenge?download=female_connectome_graph" download="female_connectome_graph.csv.gz">here</a>)</li>
+            <li>Benchmark Matching - 1:1 mapping of male/female graph nodes with a decent alignment score (download <a href="/app/vnc_matching_challenge?download=vnc_matching_submission_benchmark_5154247" download="vnc_matching_submission_benchmark_5154247.csv.gz">here</a>)</li>
+        </ul>
+        Here is a sample code in Python for calculating the alignment score:<br>
+        <p style="margin_left: 20px; padding: 20px;">
+        <code>
+            male_edges = {(r[0], r[1]): int(r[2]) for r in read_csv("male_connectome_graph.csv.gz")[1:]}<br>
+            female_edges = {(r[0], r[1]): int(r[2]) for r in read_csv("female_connectome_graph.csv.gz")[1:]}<br>
+            matching = {r[0]: r[1] for r in read_csv("vnc_matching_submission_benchmark_5154247.csv.gz")[1:]}<br>
+            alignment = 0<br>
+            for male_nodes, edge_weight in male_edges.items():<br>
+            &nbsp;&nbsp;female_nodes = (matching[male_nodes[0]], matching[male_nodes[1]])<br>
+            &nbsp;&nbsp;alignment += min(edge_weight, female_edges.get(female_nodes, 0))<br>
+            print(f"{alignment=}")
+        </code>
+        </p>
+
+        <h6>How to submit solutions</h6>
+        <ul>
+            <li>Email your solution to arie@princeton.edu, including:
+                <ul>
+                    <li>The mapping f:V<sub>M</sub> &rarr; V<sub>F</sub> as a CSV file with 2 columns: Male Node ID, Female Node ID (same format as the provided benchmark matching)</li>
+                    <li>Your alignment score: &#931;(min(<small>E<sub>M</sub>(x, y), E<sub>F</sub>(f(x), f(y))</small>) for all pairs of nodes x, y in V<sub>M</sub></li>
+                    <li>Short explanation of how the result was achieved (method / main idea)</li>
+                    <li>Kindly introduce yourself and share how you came to learn about the challenge</li>
+                    <li>Mention if it is ok to have your name displayed on the leaderboard and how</li>
+                </ul>
+            <li>Submissions will be verified and leaderboard updated periodically, until Jan 31, 2025 end of day (ET).</li>
+            <li>There is no limit on number of submissions per participant. Only the best one will be shown.</li>
+            <li>Winners of the challenge will receive a special plaque from the <a href="https://flywire.ai">FlyWire</a> team at Princeton University,
+                and will be invited to give a short presentation (optional).</li>
+        </ul>
+        Notes
+        <ul>
+            <li>To not disadvantage early submissions, scores and solutions will be revealed after the challenge is complete</li>
+            <li>Female and male VNC connectomes provided here are partial subsets extracted from
+                <a href="https://flywire.ai/banc_access">BANC</a> and
+                <a href="https://www.janelia.org/project-team/flyem/manc-connectome">MANC</a> datasets respectively</li>
+            <li>While the number of nodes is the same in both connectomes, the edges and their weights differ.
+                Additionally, some nodes may have no edges attached. You are free to pair the nodes in any way, with the
+                sole objective of maximizing the alignment score defined above.</li>
+            <li>Much of the data used in this challenge is unpublished. Please do not publish or redistribute without first contacting flywire@princeton.edu</li>
+            <li>Special thanks to <a href="https://as-bates.netlify.app/portfolio/">Dr. Alexander Bates</a> for contributing to the benchmark 1:1 mapping</li>
+        </ul>
+    </div>
+</div>
+<h6 style="color: purple; text-align: center; font-size: 24px; padding: 5px;">
+        This challenge is over, but if you can beat the top score submit your solution to be featured on the leaderboard.
+</h6>
+<div class="card bg-light mb-3" style="margin: 10px;">
+    <div class="card-header" style="color: purple; font-size: 18px;">
+
+        Leaderboard
+
+    </div>
+    <table style="width: 90%; border: 0px; margin: 10px;">
+      <tr>
+        <th>Submitted</th>
+        <th>Name</th>
+        <th>Alignment Score</th>
+        <th></th>
+      </tr>
+        
+          <tr>
+            
+              <td style="color: orange">2025-12-19</td>
+            
+            <td>After School</td>
+            <td>5,853,928</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_after_5853928"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: orange">2025-02-18</td>
+            
+            <td>Old School</td>
+            <td>5,853,925</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_old_5853925"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: orange">2025-02-17</td>
+            
+            <td>David A. Bader, Harinarayan Asoori Sriram, Srijith Chinthalapudi and Zhihui Du</td>
+            <td>5,853,910</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_david_5853910"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Old School <i style='color: green' class='fa-solid fa-award'></i> Winner <i style='color: green' class='fa-solid fa-award'></i></td>
+            <td>5,853,779</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_old_5853779"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>David A. Bader, Harinarayan Asoori Sriram, Srijith Chinthalapudi and Zhihui Du</td>
+            <td>5,849,534</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_david_5849534"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Yuxin Ma, Xiaowei Zhu and Liwang Zhu</td>
+            <td>5,842,347</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_yuxin_5842347"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Wayne B Hayes, Marcus Longo and Russell Longo</td>
+            <td>5,841,041</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_wayne_5841041"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Team FAQ</td>
+            <td>5,838,188</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_team_5838188"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Dritan Hashorva</td>
+            <td>5,837,872</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_dritan_5837872"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Pedro José Correia Duarte, Christian Larsen, and Rick Willemsen</td>
+            <td>5,834,246</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_pedro_5834246"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Thiago Munhoz da Nóbrega</td>
+            <td>5,824,339</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_thiago_5824339"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Leo Versteegen</td>
+            <td>5,822,461</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_leo_5822461"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Zehao Jin, Yunyue Wei and Yanan Sui</td>
+            <td>5,816,555</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_zehao_5816555"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Xin Zheng, Zuoyu Zhang, and Tatsuo Okubo</td>
+            <td>5,816,444</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_xin_5816444"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2025-01-31</td>
+            
+            <td>Leonid Nikolaevich Blokhin</td>
+            <td>5,161,308</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_leonid_5161308"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2024-12-09</td>
+            
+            <td>Bryan Houlton</td>
+            <td>5,157,447</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_bryan_5157447"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+          <tr>
+            
+              <td style="color: green">2024-10-28</td>
+            
+            <td>Benchmark</td>
+            <td>5,154,247</td>
+            
+            <td><a href="/app/vnc_matching_challenge?download=vnc_matching_submission_benchmark_5154247"><i class="fa-solid fa-download"></i></a></td>
+            
+          </tr>
+        
+    </table>
+</div>
+
+<div class="card bg-light mb-3" style="margin: 10px;">
+    <div class="card-header" style="color: purple; font-size: 18px;">
+        Code shared by participants
+    </div>
+    <table style="width: 90%; border: 0px; margin: 10px;">
+      <tr>
+        <th>Team</th>
+        <th>Link(s)</th>
+      </tr>
+      <tr>
+        <td>Team Old School</td>
+        <td><a href="https://drive.google.com/drive/folders/1xFJG0_xnzjHwrTZeAqUq3jrNBc6zUSVm" target="_blank">Repo on GDrive (MATLAB)</a></td>
+      </tr>
+      <tr>
+        <td>David A. Bader, Harinarayan Asoori Sriram, Srijith Chinthalapudi and Zhihui Du</td>
+        <td><a href="https://github.com/dbader13/brain-match" target="_blank">Repo on GitHub (C)</a></td>
+      </tr>
+      <tr>
+        <td>Xin Zheng, Zuoyu Zhang, and Tatsuo Okubo</td>
+        <td><a href="https://github.com/CIBR-Okubo-Lab/VNC_matching_final" target="_blank">Repo on GitHub (Julia)</a></td>
+      </tr>
+    </table>
+</div>
+
+
+
+
+
+
+
+</div>
+
+<div id="loadingSpinner" hidden="hidden">
+    <div style="margin: 20px;">
+        <div class="overlay" style="font-size: 16px;">
+            <div class="ball a"></div>
+            <div class="ball b"></div>
+            <div class="ball c"></div>
+        </div>
+        <div style="text-align: center; color: #551155;">
+            <div style="color: navy; font-size: 64px;"><i class="fa-solid fa-book-open-reader"></i></div>Example query:<br>
+            <b>side {not_in} left, right</b><br>Excludes neurons whose soma is on the left or right hemisphere<br><br>Additional query examples in <a href="/sample_queries" target="_blank"><b>Navbar → <i class="fa-regular fa-circle-question"></i> → Sample Queries</b></a>
+        </div>
+        <div style="text-align: center; font-size: 16px; color: grey; position: fixed; bottom: 0; width: 100%; margin: 20px;">
+            page loading..
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous" defer></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js" integrity="sha384-LtrjvnR4Twt/qOuYxE721u19sVFLVSA4hf/rRt6PrZTmiPltdZcI7q7PXQBYTKyf" crossorigin="anonymous" defer></script>
+
+<script type="text/javascript">
+    function loading(evnt = false) {
+        // Check if Ctrl or Cmd key is pressed to open in a new tab without showing the spinner
+        if (evnt && (evnt.ctrlKey || evnt.metaKey)) {
+            clear_loading();
+        } else {
+            document.getElementById("contentBody").hidden = true;
+            document.getElementById("loadingSpinner").hidden = false;
+            // Ensure the spinner is cleared if the user navigates away
+            window.onunload = function() {
+                clear_loading();
+            };
+        }
+    }
+
+    function clear_loading() {
+        document.getElementById("contentBody").hidden = false;
+        document.getElementById("loadingSpinner").hidden = true;
+    }
+
+    function toast(evnt = false, message) {
+      const t = document.createElement("div");
+      t.textContent = message;
+
+      t.style.cssText = `
+        position:fixed;
+        bottom:30px;
+        left:50%;
+        transform:translateX(-50%);
+        background:#333;
+        color:#fff;
+        padding:12px 16px;
+        border-radius:6px;
+        font-family:sans-serif;
+        z-index:9999;
+      `;
+
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+</script>
+
+</body>
+</html>
